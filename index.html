@@ -1,0 +1,512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Miftaun Noor — Computer Science researcher interested in AI in Education, Educational Technology, and Engineering Education. Prospective PhD student for Fall 2027.">
+<title>Miftaun Noor | Research Portfolio</title>
+
+<style>
+:root{
+  --ink:#202124;
+  --muted:#777b82;
+  --line:#e7e7e7;
+  --accent:#7657d6;
+  --paper:#fff;
+  --outer:#fff;
+}
+
+*{box-sizing:border-box}
+
+html{
+  scroll-behavior:smooth;
+  scroll-padding-top:18px;
+}
+
+body{
+  margin:0;
+  background:#fff;
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  color:var(--ink);
+  font-size:13.5px;
+  line-height:1.75;
+}
+
+.page{
+  width:100%;
+  max-width:1440px;
+  min-height:100vh;
+  margin:0 auto;
+  background:var(--paper);
+  border-radius:0 0 26px 26px;
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr);
+  padding:0 54px 24px 46px;
+  gap:42px;
+}
+
+.sidebar{
+  padding-top:48px;
+  text-align:center;
+  align-self:start;
+  position:sticky;
+  top:0;
+}
+
+.avatar{
+  width:140px;
+  height:140px;
+  margin:0 auto 12px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center;
+  display:block;
+  border:3px solid #f5f3f8;
+}
+
+.name{
+  font-size:23px;
+  line-height:1.2;
+  font-weight:750;
+  letter-spacing:-.7px;
+  margin:0 0 7px;
+}
+
+.affiliation{
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:13px;
+}
+
+.bio{
+  color:#777b82;
+  max-width:210px;
+  margin:0 auto;
+  font-size:12.5px;
+  line-height:1.6;
+}
+
+.social{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+
+.social a{
+  color:#646970;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:650;
+}
+
+.social a:hover,
+.nav a:hover{
+  color:var(--accent);
+}
+
+.content{
+  padding-top:0;
+  min-width:0;
+}
+
+nav{
+  min-height:47px;
+  display:flex;
+  align-items:center;
+  gap:21px;
+  border-bottom:1px solid transparent;
+  white-space:nowrap;
+}
+
+nav a{
+  font-size:11.5px;
+  color:#666a70;
+  text-decoration:none;
+  font-weight:600;
+  padding:14px 0 10px;
+}
+
+nav a.active{
+  color:var(--accent);
+  border-bottom:2px solid var(--accent);
+}
+
+h1{
+  font-size:25px;
+  letter-spacing:-.7px;
+  margin:17px 0 16px;
+  line-height:1.2;
+}
+
+h2{
+  font-size:18px;
+  letter-spacing:-.35px;
+  margin:27px 0 10px;
+  line-height:1.3;
+}
+
+h3{
+  font-size:13.5px;
+  letter-spacing:-.1px;
+  margin:0 0 4px;
+  line-height:1.4;
+}
+
+p{
+  margin:0 0 11px;
+  font-size:13.5px;
+  line-height:1.75;
+  color:#33363a;
+}
+
+strong{
+  font-weight:700;
+}
+
+.muted{
+  color:#858990;
+  font-size:11.5px;
+}
+
+.eyebrow{
+  font-size:10px;
+  text-transform:uppercase;
+  letter-spacing:1.25px;
+  color:var(--accent);
+  font-weight:750;
+  margin-bottom:7px;
+}
+
+/* About Me and all main content descriptions */
+.intro{
+  font-size:13.5px;
+  line-height:1.75;
+}
+
+.focus{
+  border-left:3px solid var(--accent);
+  padding:10px 0 10px 14px;
+  margin:16px 0 18px;
+  color:#555b62;
+  font-size:13.5px;
+  line-height:1.75;
+}
+
+/* Research Projects */
+.project{
+  padding:0 0 15px;
+  margin:0 0 15px;
+  border-bottom:1px solid var(--line);
+}
+
+.project:last-child{
+  border-bottom:0;
+  padding-bottom:0;
+  margin-bottom:0;
+}
+
+.project-meta{
+  color:#858990;
+  font-size:11.5px;
+  margin-bottom:7px;
+}
+
+.project p{
+  font-size:13.5px;
+  line-height:1.75;
+  margin-bottom:7px;
+}
+
+/* Education */
+.education-item{
+  margin-bottom:13px;
+}
+
+.education-item p{
+  font-size:13.5px;
+  line-height:1.75;
+  margin-bottom:3px;
+}
+
+/* General compact content */
+.compact{
+  font-size:13.5px;
+  line-height:1.75;
+}
+
+/* Research interests */
+.pills{
+  margin-top:7px;
+  line-height:1.8;
+}
+
+.pill{
+  display:inline-block;
+  border:1px solid #e8e4f3;
+  border-radius:20px;
+  padding:3px 8px;
+  margin:3px 4px 0 0;
+  color:#65559a;
+  font-size:10px;
+}
+
+/* Experience */
+.experience-item{
+  margin-bottom:11px;
+}
+
+.experience-item p{
+  font-size:13.5px;
+  line-height:1.75;
+  margin:2px 0 0;
+}
+
+/* Closing message */
+.callout{
+  border-top:1px solid var(--line);
+  margin-top:22px;
+  padding-top:15px;
+  color:#555b62;
+  font-size:13.5px;
+  line-height:1.75;
+}
+
+.footer{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  color:#92959a;
+  font-size:10px;
+  margin-top:35px;
+}
+
+.cv-link{
+  color:var(--accent);
+  text-decoration:none;
+  font-weight:700;
+}
+
+@media(min-width:900px){
+  .page{
+    min-height:100vh;
+    align-items:start;
+  }
+
+  .content{
+    padding-bottom:28px;
+  }
+}
+
+@media(max-width:760px){
+  body{
+    background:#fff;
+  }
+
+  .page{
+    display:block;
+    padding:0 24px 28px;
+    border-radius:0;
+    min-height:100vh;
+  }
+
+  .sidebar{
+    position:static;
+    padding-top:30px;
+  }
+
+  .bio{
+    max-width:310px;
+  }
+
+  nav{
+    overflow-x:auto;
+    gap:18px;
+    margin-top:18px;
+    height:48px;
+  }
+
+  h1{
+    margin-top:18px;
+  }
+
+  .footer{
+    margin-top:28px;
+  }
+}
+
+@media(max-width:420px){
+  .page{
+    padding-left:18px;
+    padding-right:18px;
+  }
+
+  .name{
+    font-size:21px;
+  }
+
+  nav{
+    gap:15px;
+  }
+
+  nav a{
+    font-size:11px;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+  <aside class="sidebar">
+    <img src="mifta.jpg" alt="Miftaun Noor" class="avatar">
+
+    <div class="name">Miftaun Noor</div>
+
+    <div class="affiliation">BRAC University · Bangladesh</div>
+
+    <p class="bio">
+      Computer Science graduate, current MSc student and Prospective PhD student for Fall 2027, interested in the intersection of AI and education.
+    </p>
+
+    <div class="social">
+      <a href="https://mail.google.com/mail/?view=cm&fs=1&to=miftaunnoor20@gmail.com"
+         target="_blank" rel="noopener" aria-label="Email">Email</a>
+
+      <a href="MIFTAUN_NOOR_CV.pdf"
+         target="_blank" rel="noopener" aria-label="View CV">View CV ↗</a>
+    </div>
+  </aside>
+
+  <main class="content">
+
+    <nav aria-label="Portfolio navigation">
+      <a class="active" href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#education">Education</a>
+      <a href="#interests">Interests</a>
+      <a href="MIFTAUN_NOOR_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+    </nav>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+
+      <div class="eyebrow"></div>
+
+      <h1>About Me</h1>
+
+      <p class="intro">
+        My work in Computer Science has allowed me to explore how AI can be applied to challenges across different domains. From investigating the reliability of Large Language Models to developing AI-driven applications, I have become increasingly interested in not just what technology can do, but how effectively it serves the people who use it. This perspective has gradually drawn my attention towards education.
+      </p>
+
+      <p class="intro">
+        I see an opportunity to explore how AI can reshape the way people learn, interact with knowledge, and solve problems. I hope to build on my technical background to investigate these possibilities through research at the intersection of Artificial Intelligence, Educational Technology, and Computing Education.
+      </p>
+
+      <p class="intro">
+        For doctoral study, I am interested in exploring the intersection of AI, Human-Centered Computing, and Education, focusing on how emerging technologies can improve learning and human experiences.
+      </p>
+
+    </section>
+
+    <!-- RESEARCH PROJECTS -->
+    <section id="research">
+
+      <h2>Research Projects</h2>
+
+      <div class="project">
+
+        <h3>
+          A Confidence-Guided Selective Retrieval-Augmented (CG-RAG) Generation Framework for Reliable Medical Question Answering
+        </h3>
+
+        <div class="project-meta">
+          Research project · May 2026–Present
+        </div>
+
+        <p>
+          Investigated the reliability of medical Large Language Models (LLMs) and the limitations of conventional Retrieval-Augmented Generation (RAG). Developed a Confidence-Guided Selective RAG (CG-RAG) framework using MedGemma 1.5 4B-IT, a medical language model, to assess the reliability of initial predictions and selectively retrieve external medical evidence for uncertain questions. Evaluated on the MedQA-USMLE benchmark, the framework achieved 55.0% accuracy, outperforming both the zero-shot baseline (49.5%) and conventional full RAG (51.1%).
+        </p>
+
+        <p>
+          Future work will explore larger medical language models to investigate the impact of model scale on the effectiveness of confidence-guided retrieval.
+        </p>
+
+      </div>
+
+      <div class="project">
+
+        <h3>Automated Species Identification in Camera-Trap Images</h3>
+
+        <div class="project-meta">
+          Undergraduate thesis · July 2024–June 2025
+        </div>
+
+        <p>
+          Explored the application of deep learning and multimodal AI for automated wildlife identification in camera-trap images, addressing challenges in detecting small and partially occluded animals under complex visual conditions. Designed a hybrid object detection framework combining Swin Transformer, Bi-Directional Feature Pyramid Network (Bi-FPN), and Faster R-CNN to enhance visual feature extraction and multi-scale detection.
+        </p>
+
+        <p>
+          Extended the framework with LLaVA v1.5 (13B), a multimodal large language model, for visual semantic understanding, zero-shot detection, and animal behavior description. Conducted comparative evaluations of multiple object detection architectures and five multimodal models using precision, recall, mean Average Precision (mAP), BERTScore, SBERT similarity, and LLM-based evaluation. The proposed detection architecture achieved 83.43% precision, 81.78% recall, and 81.61% mAP on the raw test set.
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+
+      <h2>Education</h2>
+
+      <div class="education-item">
+        <h3>MSc in Computer Science & Engineering</h3>
+        <p>
+          BRAC University, Bangladesh
+          <span class="muted">· January 2026–Present</span>
+        </p>
+      </div>
+
+      <div class="education-item">
+        <h3>BSc in Computer Science</h3>
+        <p>
+          BRAC University, Bangladesh
+          <span class="muted">· October 2021–June 2025</span>
+        </p>
+      </div>
+
+    </section>
+
+    <!-- RESEARCH INTERESTS -->
+    <section id="interests">
+
+      <h2>Research Interests</h2>
+
+      <div class="pills">
+        <span class="pill">AI in Education</span>
+        <span class="pill">Educational Technology</span>
+        <span class="pill">Learning with LLMs</span>
+        <span class="pill">Computing Education</span>
+        <span class="pill">Human-Centered AI</span>
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+    <div class="callout">
+      I welcome opportunities to connect with Professors whose research aligns with my interests and explore potential PhD opportunities for Fall 2027.
+    </div>
+
+    <div class="footer">
+      <span>© 2026 Miftaun Noor</span>
+      <span>Bangladesh</span>
+    </div>
+
+  </main>
+</div>
+</body>
+</html>
